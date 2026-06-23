@@ -5,10 +5,11 @@ import Classes from "./Product.module.css"
 import { useContext } from 'react'; 
 import { DataContext } from '../DataProvider/DataProvider';
 import { Type } from '../../Utility/Actiontype';
+import { FadeLoader } from "react-spinners";
 
 
 export default function ProductCard({product,flex}) {
-  const { id, image,title,  rating, price,describtion } = product;
+  const { id, image, title,  rating, price, description } = product;
 
   const [state, dispatch] = useContext(DataContext);
 
@@ -26,8 +27,8 @@ export default function ProductCard({product,flex}) {
             <Rating value={rating.rate} precision={0.1} />
             <small>{60}</small>
           </div>
-          <div>
-            <div>${price.toFixed(2)}</div>
+          <div className={Classes.price}>
+            ${price.toFixed(2)}
           </div>
         </div>
       </Link>
