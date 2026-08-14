@@ -1,14 +1,14 @@
 import React from "react";
-import LayOut from "../../Component/LayOut/LayOut";
-import CarouselEffect from "../../Component/Carousel/CarouselEffect";
-import Category from "../../Component/Category/Category";
-import Product from "../../Component/Product/Product";
+import LayOut from "../../Components/LayOut/LayOut";
+import Carousel from "../../Components/Carousel/CarouselEffect";
+import Category from "../../Components/Category/Category";
+import Product from "../../Components/Product/Product";
 
 const Landing = () => {
   return (
     <div>
       <LayOut>
-        <CarouselEffect />
+        <Carousel />
         <Category />
         <Product />
       </LayOut>

@@ -13,9 +13,9 @@ const Header = () => {
             <div className={Classes.header_container}>
                               {/* Logo */}
                 <div className={Classes.logo_container}>  
-                    <a href="/">
+                    <Link to="/">
                         <img src="https://pngimg.com/uploads/amazon/small/amazon_PNG11.png" alt="amazon logo" />
-                    </a>
+                    </Link>
                     <div className={Classes.delivery}>
                         <span>
                             <SlLocationPin size={18}/>
@@ -38,31 +38,31 @@ const Header = () => {
 
                               {/*other section */}
                 <div className={Classes.other_container}>
-                    <a href="" className={Classes.language}>
+                    <Link to="" className={Classes.language}>
                     <img src="https://cdn.britannica.com/33/4833-050-F6E415FE/Flag-United-States-of-America.jpg" alt="america flag" />
                         <select>
                             <option value="">EN</option>
                         </select>
-                    </a>
+                    </Link>
 
                               {/* three component */}
-                    <a href='' className={Classes.language1}>
+                    <Link to='' className={Classes.language1}>
                         <p>Hello, sign in</p>
                         <span>Account & Lists</span>
-                    </a>
+                    </Link>
 
                               {/* orders */}
-                    <a href='' className={Classes.language2}>
+                    <Link to='' className={Classes.language2}>
                     <p>Returns</p>
                     <span>& orders</span>
-                    </a>
+                    </Link>
 
                     {/* cart */}
-                    <a className={Classes.cart}>
+                    <Link className={Classes.cart}>
                         <span className={Classes.cart_count0}>0</span>
                         <BiCart size={40} />
                         <span className={Classes.cart_count1}>Cart</span>
-                    </a>
+                    </Link>
 
                 </div>
             </div>    

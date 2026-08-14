@@ -9,9 +9,7 @@ import { BrowserRouter } from 'react-router-dom'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <DataProvider reducer={reducer} inttialState={inttialState}>
-      <BrowserRouter>
         <App />
-      </BrowserRouter>
     </DataProvider>
   </StrictMode>,
 )

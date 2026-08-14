@@ -1,10 +1,10 @@
 import React, { useContext } from "react";
 import Classes from "./Cart.module.css";
-import LayOut from "../../Component/LayOut/LayOut";
-import { DataContext } from "../../Component/DataProvider/DataProvider";
+import LayOut from "../../Components/LayOut/LayOut";
+import { DataContext } from "../../Components/DataProvider/DataProvider";
 import { Type } from "../../Utility/Actiontype";
 import { Rating } from "@mui/material";
-import CurrencyFormat from "../../Component/CurrencyFormat/CurrencyFormat";
+import CurrencyFormat from "../../Components/CurrencyFormat/CurrencyFormat";
 import { Link } from "react-router-dom";
 
 export default function Cart() {

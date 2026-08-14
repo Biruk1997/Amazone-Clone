@@ -8,7 +8,7 @@ import { Type } from '../../Utility/Actiontype';
 import { FadeLoader } from "react-spinners";
 
 
-export default function ProductCard({product,flex}) {
+export default function ProductCard({product,flex, renderDesc}) {
   const { id, image, title,  rating, price, description } = product;
 
   const [state, dispatch] = useContext(DataContext);

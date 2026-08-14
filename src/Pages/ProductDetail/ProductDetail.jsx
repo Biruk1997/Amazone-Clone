@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import LayOut from '../../Component/LayOut/LayOut'
+import LayOut from '../../Components/LayOut/LayOut'
 import { useParams } from 'react-router-dom'
 import axios from 'axios'
 import { productUrl } from '../../Api/EndPoint'
-import Loader from '../../Component/Loader/Loader'
+import Loader from '../../Components/Loader/Loader'
 import { Rating } from '@mui/material'
-import Classes from './ProductDetail.module.css'
+import Classes from "./ProductDetail.module.css";
 
 export default function ProductDetail() {
   const { productId } = useParams()

@@ -1,6 +1,6 @@
 import React from 'react'
 import Classes from './Order.module.css' 
-import LayOut from '../../Component/LayOut/LayOut' 
+import LayOut from '../../Components/LayOut/LayOut' 
 
 export default function Order() {
   return (

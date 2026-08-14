@@ -30,9 +30,8 @@ export default function Product() {
 
   return (
     <>
-      {isLoading ? (
-        <Loader />
-      ) : (
+      {isLoading ? (<Loader />) 
+          : (
         <section className={classes.products__container}>
           {products.map((singleProduct) => (
             <ProductCard
