@@ -1,0 +1,27 @@
+{
+  "name": "amazone-clone-backend",
+  "version": "1.0.0",
+  "description": "Express backend for Amazon Clone. Handles Stripe payments and Firestore orders.",
+  "main": "index.js",
+  "engines": {
+    "node": "18"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^12.1.0",
+    "stripe": "^15.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "private": true,
+  "allowScripts": {
+    "protobufjs@7.6.5": true
+  }
+}

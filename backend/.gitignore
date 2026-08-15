@@ -1,0 +1,12 @@
+# Node dependencies
+node_modules/
+
+# Environment variables — never commit real secrets
+.env
+
+# Firebase service account key — keep this private
+serviceAccountKey.json
+
+# Logs
+*.log
+npm-debug.log*
