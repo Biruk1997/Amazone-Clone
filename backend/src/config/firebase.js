@@ -1,33 +1,42 @@
 // -------------------------------------------------------
 // firebase.js — Firebase Admin SDK setup
 //
-// Firebase Admin is the server-side version of Firebase.
-// It gives us full access to Firestore (database) and
-// the ability to verify user tokens sent from the frontend.
+// On Render.com, we can't upload files directly, so we
+// store the entire serviceAccountKey.json content as a
+// single environment variable called FIREBASE_SERVICE_ACCOUNT.
 //
-// We initialize it once here and export it so every other
-// file in the backend can import and use it.
+// How to set it up on Render:
+//   1. Open your serviceAccountKey.json file
+//   2. Copy the entire contents
+//   3. Go to Render → your service → Environment
+//   4. Add a new variable:
+//      Key:   FIREBASE_SERVICE_ACCOUNT
+//      Value: paste the entire JSON content
 //
-// serviceAccountKey.json is downloaded from:
-// Firebase Console → Project Settings → Service Accounts → Generate new private key
-// Place the file in the backend/ root and NEVER commit it to git.
+// Locally: the file is still read from serviceAccountKey.json
 // -------------------------------------------------------
 
 const admin = require("firebase-admin");
 const path = require("path");
 
-// Load the service account key from the backend root folder
-const serviceAccount = require(path.join(__dirname, "../../serviceAccountKey.json"));
+let serviceAccount;
 
-// Initialize the Firebase Admin app only once.
-// If it's already initialized (e.g. during hot reload), skip it.
+if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  // On Render — parse the JSON string from the environment variable
+  serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+} else {
+  // Locally — read from the serviceAccountKey.json file
+  serviceAccount = require(path.join(__dirname, "../../serviceAccountKey.json"));
+}
+
+// Initialize the Firebase Admin app only once
 if (!admin.apps.length) {
   admin.initializeApp({
     credential: admin.credential.cert(serviceAccount),
   });
 }
 
-// Firestore is our database — we use it to save and read orders.
+// Firestore is our database — used to save and read orders
 const db = admin.firestore();
 
 module.exports = { admin, db };
