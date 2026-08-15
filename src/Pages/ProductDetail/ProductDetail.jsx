@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import LayOut from '../../Components/LayOut/LayOut'
 import { useParams } from 'react-router-dom'
 import axios from 'axios'
@@ -6,11 +6,14 @@ import { productUrl } from '../../Api/EndPoint'
 import Loader from '../../Components/Loader/Loader'
 import { Rating } from '@mui/material'
 import Classes from "./ProductDetail.module.css";
+import { DataContext } from '../../Components/DataProvider/DataProvider'
+import { Type } from '../../Utility/Actiontype'
 
 export default function ProductDetail() {
   const { productId } = useParams()
   const [product, setProduct] = useState(null);
   const [isLoading, setisLoading] = useState(false);
+  const [, dispatch] = useContext(DataContext);
 
   useEffect(() => {
     setisLoading(true)
@@ -53,7 +56,23 @@ export default function ProductDetail() {
             <hr />
             <p className={Classes.price}>${product.price?.toFixed(2)}</p>
             <p className={Classes.description}>{product.description}</p>
-            <button className={Classes.cart__btn}>Add to Cart</button>
+            <button
+              className={Classes.cart__btn}
+              onClick={() =>
+                dispatch({
+                  type: Type.ADD_TO_BASKET,
+                  item: {
+                    id: product.id,
+                    image: product.image,
+                    title: product.title,
+                    rating: product.rating,
+                    price: product.price,
+                  },
+                })
+              }
+            >
+              Add to Cart
+            </button>
           </div>
         </div>
       )}

@@ -232,3 +232,30 @@
   }
 
 }
+
+/* ---- Sign out clickable div ---- */
+.user__btn {
+  cursor: pointer;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  padding: 3px;
+}
+
+.user__btn p {
+  font-size: 13px;
+  margin: 0;
+  color: white;
+}
+
+.user__btn span {
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+}
+
+.user__btn:hover {
+  border: 1px solid white;
+  border-radius: 3px;
+}

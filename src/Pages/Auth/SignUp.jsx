@@ -13,10 +13,19 @@ export default function SignUp() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const authHandler = async (e) => {
-    e.preventDefault();
-    const action = e.target.name;
+  const authHandler = async (action) => {
     setError("");
+
+    // Basic validation before calling Firebase
+    if (!email || !password) {
+      setError("Please enter your email and password.");
+      return;
+    }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+
     try {
       if (action === "signup") {
         await createUserWithEmailAndPassword(auth, email, password);
@@ -25,7 +34,16 @@ export default function SignUp() {
       }
       navigate("/");
     } catch (err) {
-      setError(err.message);
+      // Show a friendly message instead of the raw Firebase error
+      if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+        setError("Incorrect email or password.");
+      } else if (err.code === "auth/user-not-found") {
+        setError("No account found with this email.");
+      } else if (err.code === "auth/email-already-in-use") {
+        setError("An account with this email already exists.");
+      } else {
+        setError(err.message);
+      }
     }
   };
 
@@ -59,7 +77,7 @@ export default function SignUp() {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
           />
-          <button name="signin" onClick={authHandler} className={Classes.signin__btn}>
+          <button onClick={(e) => { e.preventDefault(); authHandler("signin"); }} className={Classes.signin__btn}>
             Sign In
           </button>
         </form>
@@ -70,7 +88,7 @@ export default function SignUp() {
 
         <div className={Classes.signup__section}>
           <p>New to Amazon?</p>
-          <button name="signup" onClick={authHandler} className={Classes.signup__btn}>
+          <button onClick={(e) => { e.preventDefault(); authHandler("signup"); }} className={Classes.signup__btn}>
             Create your Amazon account
           </button>
         </div>

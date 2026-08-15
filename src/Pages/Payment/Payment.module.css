@@ -1,0 +1,217 @@
+.checkout__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  background-color: #131921;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.logo {
+  width: 90px;
+  object-fit: contain;
+}
+
+.checkout__title {
+  color: white;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.payment__container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+/* ---- Left ---- */
+.payment__left {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.section {
+  display: flex;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.section__title {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 130px;
+}
+
+.section__title h3 {
+  font-size: 16px;
+  color: #c45500;
+  font-weight: 700;
+}
+
+.section__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user__email {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.input {
+  height: 35px;
+  border: 1px solid #a6a6a6;
+  border-radius: 4px;
+  padding: 0 10px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #e77600;
+  box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.4);
+}
+
+.card__row {
+  display: flex;
+  gap: 10px;
+}
+
+.card__row .input {
+  max-width: 175px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  padding: 8px;
+  background: #fff0f0;
+  border: 1px solid #ffcccc;
+  border-radius: 4px;
+}
+
+/* ---- Review items ---- */
+.review__item {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.review__item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.review__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.review__price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #B12704;
+}
+
+.review__qty {
+  font-size: 13px;
+  color: #555;
+}
+
+/* ---- Right ---- */
+.payment__right {
+  width: 280px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary__title {
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary__count {
+  font-size: 13px;
+  color: #555;
+}
+
+.order__btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.order__btn:hover:not(:disabled) {
+  background-color: #ddb347;
+}
+
+.order__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.terms {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .payment__container {
+    flex-direction: column;
+  }
+  .payment__right {
+    width: 100%;
+  }
+  .section {
+    flex-direction: column;
+  }
+}
+
+/* ---- Stripe CardElement wrapper ---- */
+.card__element {
+  border: 1px solid #a6a6a6;
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: white;
+  max-width: 360px;
+}
+
+.card__element:focus-within {
+  border-color: #e77600;
+  box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.4);
+}

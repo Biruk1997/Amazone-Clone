@@ -1,0 +1,196 @@
+.orders__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  min-height: 60vh;
+}
+
+.orders__title {
+  font-size: 26px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+/* ---- Not signed in ---- */
+.not__signed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 0;
+}
+
+.not__signed p {
+  font-size: 16px;
+  color: #555;
+}
+
+.signin__link {
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  border-radius: 4px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #111;
+}
+
+.signin__link:hover {
+  background-color: #ddb347;
+}
+
+/* ---- Empty orders ---- */
+.empty__orders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.empty__img {
+  width: 160px;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+.empty__orders h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #111;
+}
+
+.empty__orders p {
+  font-size: 14px;
+  color: #555;
+}
+
+.shop__link {
+  background-color: #f0c14b;
+  border: 1px solid #a88734;
+  border-radius: 4px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #111;
+  margin-top: 6px;
+}
+
+.shop__link:hover {
+  background-color: #ddb347;
+}
+
+/* ---- Orders list ---- */
+.orders__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---- Single order card ---- */
+.order__card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.order__header {
+  display: flex;
+  gap: 30px;
+  background-color: #f3f3f3;
+  padding: 14px 20px;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+.order__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.order__meta span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+}
+
+.order__meta p {
+  font-size: 14px;
+  color: #111;
+  margin: 0;
+}
+
+.order__items {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order__item {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.order__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.order__item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.item__price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #B12704;
+}
+
+.item__qty {
+  font-size: 13px;
+  color: #555;
+}
+
+@media (max-width: 768px) {
+  .order__header {
+    gap: 16px;
+  }
+  .order__item img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ---- Order ID — truncate long Firestore IDs ---- */
+.order__id {
+  font-size: 12px;
+  color: #007185;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
